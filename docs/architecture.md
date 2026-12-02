@@ -34,3 +34,7 @@ flowchart LR
 
 - Local development: Postgres with pgvector in Docker (`make up`).
 - Production: a short-lived worker container started by cron on a small VM. It is not a long-running service and runs with a 256 MB memory limit.
+
+## Decisions
+
+- [0001. Collect from public job board APIs instead of scraping](adr/0001-public-job-board-apis.md)
