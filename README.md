@@ -19,7 +19,7 @@ flowchart LR
   DB --> REP[weekly report builder] --> HTML[static HTML report]
 ```
 
-More detail in [docs/architecture.md](docs/architecture.md).
+More detail in [docs/architecture.md](docs/architecture.md). Design decisions are recorded as ADRs in [docs/adr/](docs/adr/).
 
 ## Running locally
 
