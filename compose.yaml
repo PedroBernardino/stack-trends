@@ -1,0 +1,21 @@
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-stack_trends}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-stack_trends}
+      POSTGRES_DB: ${POSTGRES_DB:-stack_trends}
+    ports:
+      # Bound to localhost only: the default password is fine for a laptop, not for a LAN.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # pg18 images keep data under a versioned subdirectory of /var/lib/postgresql.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
