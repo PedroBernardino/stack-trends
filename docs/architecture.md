@@ -34,6 +34,7 @@ flowchart LR
 
 - Local development: Postgres with pgvector in Docker (`make up`).
 - Production: a short-lived worker container started by cron on a small VM. It is not a long-running service and runs with a 256 MB memory limit.
+- Storage: only normalized jobs are kept, never raw API responses. The reasons and the other limits that come from the VM are in the README, under [Where it runs](../README.md#where-it-runs).
 
 ## Decisions
 

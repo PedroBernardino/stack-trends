@@ -33,6 +33,18 @@ make check     # lint, tests and build, same as CI
 
 Settings come from environment variables. Copy `.env.example` to `.env` to override the defaults.
 
+## Where it runs
+
+Not deployed yet (planned for M3). The target is an Oracle Cloud Always Free VM with 1/8 of an OCPU, 1 GB of RAM and other small projects on the same machine. I picked it on purpose to keep the running cost at zero, and that limit shapes most of the design:
+
+- The worker is not a service. Cron starts a container once a day with a 256 MB memory limit; it collects, writes and exits. Nothing stays in memory between runs.
+- Postgres does not run on the VM, because a resident Postgres does not fit in the memory left. Production uses a free-tier managed Postgres; local development uses the container from `make up`.
+- Only normalized jobs are stored, not the raw API responses. A single Greenhouse board with full descriptions can be several MB, and free-tier databases have little storage. The cost is that changing the normalization means fetching again, which only costs time.
+- Companies are processed one at a time, so peak memory depends on the largest board, not on how many companies are in the list.
+- The report is static HTML, so serving it needs no application process.
+
+The LLM cache planned for M2 stays small for the same reason: it keeps one extraction result per unique posting text, not the model responses.
+
 ## Roadmap
 
 | Milestone | Scope |
