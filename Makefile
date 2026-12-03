@@ -1,8 +1,8 @@
 .DEFAULT_GOAL := help
-.PHONY: help install up down logs psql fmt lint test build check
+.PHONY: help install up down logs psql fmt lint test test-integration build check
 
 help: ## Show available targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-17s %s\n", $$1, $$2}'
 
 install: ## Install dependencies and git hooks
 	uv sync
@@ -29,10 +29,13 @@ lint: ## Check formatting, lint and types
 	uv run ruff check .
 	uv run mypy
 
-test: ## Run tests
-	uv run pytest
+test: ## Run fast tests (no Docker needed)
+	uv run pytest -m "not integration"
+
+test-integration: ## Run integration tests against a throwaway Postgres container
+	uv run pytest -m integration
 
 build: ## Build the sdist and wheel
 	uv build
 
-check: lint test build ## Everything CI runs
+check: lint test test-integration build ## Everything CI runs

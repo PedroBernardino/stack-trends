@@ -31,6 +31,8 @@ make up        # Postgres + pgvector on localhost:5432
 make check     # lint, tests and build, same as CI
 ```
 
+`make test` runs only the fast tests. `make test-integration` starts a throwaway Postgres with [testcontainers](https://testcontainers.com/), so it needs Docker but not `make up`, and it never touches your local database.
+
 Settings come from environment variables. Copy `.env.example` to `.env` to override the defaults.
 
 ## Where it runs

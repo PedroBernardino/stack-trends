@@ -5,7 +5,9 @@ description = "Weekly trends of the skills that remote engineering job postings 
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "psycopg[binary]>=3.3.9",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
@@ -17,6 +19,7 @@ dev = [
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "testcontainers>=4.15.0",
 ]
 
 [tool.ruff]
@@ -29,7 +32,13 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
 [tool.mypy]
 strict = true
 files = ["src", "tests"]
+# tests/ has no __init__.py files, so two conftest.py would both be "conftest" without this.
+mypy_path = "src"
+explicit_package_bases = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers --import-mode=importlib"
+markers = [
+    "integration: needs Docker; starts a real Postgres (applied to everything under tests/integration)",
+]
