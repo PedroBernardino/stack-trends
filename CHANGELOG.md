@@ -6,6 +6,9 @@ All notable changes to this project are documented here. Versions follow [SemVer
 
 ### Added
 
+- Normalized job model (`JobPosting`) with a whitespace-insensitive content hash.
+- `jobs` table and a migration runner (`make migrate`).
+- ADR 0002: Postgres with pgvector, accessed with plain SQL.
 - Integration tests against a throwaway Postgres container, locally and in CI (`make test-integration`).
 - ADR 0001: collect from public job board APIs instead of scraping.
 - Project setup: uv project, ruff, mypy, pytest, pre-commit, Makefile, Postgres + pgvector in Docker Compose, CI on GitHub Actions.
