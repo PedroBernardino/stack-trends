@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Versions follow [SemVer
 
 ### Added
 
+- `sync_company`: upserts a company's jobs, closes the ones missing from a fetch and reopens the ones that come back.
 - Normalized job model (`JobPosting`) with a whitespace-insensitive content hash.
 - `jobs` table and a migration runner (`make migrate`).
 - ADR 0002: Postgres with pgvector, accessed with plain SQL.
