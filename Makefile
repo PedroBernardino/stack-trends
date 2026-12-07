@@ -1,5 +1,8 @@
 .DEFAULT_GOAL := help
-.PHONY: help install up down logs psql fmt lint test test-integration build check
+.PHONY: help install up down logs psql migrate fmt lint test test-integration build check
+
+# Commands that talk to the database read .env when it exists, like compose does.
+RUN := $(strip uv run $(if $(wildcard .env),--env-file .env))
 
 help: ## Show available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-17s %s\n", $$1, $$2}'
@@ -19,6 +22,9 @@ logs: ## Follow container logs
 
 psql: ## Open a psql shell in the database container
 	docker compose exec db sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
+
+migrate: ## Apply pending database migrations
+	$(RUN) python -m stack_trends.migrate
 
 fmt: ## Format code and apply safe lint fixes
 	uv run ruff format .

@@ -28,6 +28,7 @@ Requirements: Docker with the compose plugin, [uv](https://docs.astral.sh/uv/) a
 ```bash
 make install   # dependencies and git hooks
 make up        # Postgres + pgvector on localhost:5432
+make migrate   # create or update the schema
 make check     # lint, tests and build, same as CI
 ```
 
@@ -67,4 +68,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Acknowledgments
 
-I used AI assistants for code review and boilerplate. Architecture, design decisions and core code are mine.
+I built this with AI coding assistants. The architecture and design decisions are mine, and I reviewed every change before it was merged.

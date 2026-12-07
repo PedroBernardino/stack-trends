@@ -32,10 +32,12 @@ flowchart LR
 
 ## Runtime
 
-- Local development: Postgres with pgvector in Docker (`make up`).
+- Local development: Postgres with pgvector in Docker (`make up`), schema applied with `make migrate`.
+- Data model: one `jobs` table keyed by `(source, company, external_id)`, with a `content_hash` of the normalized title and description to spot reposts. The schema lives in numbered SQL files under `src/stack_trends/migrations/`.
 - Production: a short-lived worker container started by cron on a small VM. It is not a long-running service and runs with a 256 MB memory limit.
 - Storage: only normalized jobs are kept, never raw API responses. The reasons and the other limits that come from the VM are in the README, under [Where it runs](../README.md#where-it-runs).
 
 ## Decisions
 
 - [0001. Collect from public job board APIs instead of scraping](adr/0001-public-job-board-apis.md)
+- [0002. Postgres with pgvector, accessed with plain SQL](adr/0002-postgres-pgvector-plain-sql.md)
