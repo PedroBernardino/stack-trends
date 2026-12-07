@@ -68,4 +68,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Acknowledgments
 
-I used AI assistants for code review and boilerplate. Architecture, design decisions and core code are mine.
+I built this with AI coding assistants. The architecture and design decisions are mine, and I reviewed every change before it was merged.
