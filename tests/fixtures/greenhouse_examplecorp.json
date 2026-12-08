@@ -1,0 +1,46 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/examplecorp/jobs/1001",
+      "data_compliance": [{"type": "gdpr", "requires_consent": false}],
+      "internal_job_id": 501,
+      "location": {"name": "Remote, Canada; Remote, United States"},
+      "metadata": [],
+      "id": 1001,
+      "updated_at": "2026-11-20T11:49:04-05:00",
+      "requisition_id": "R-1",
+      "title": "Backend Engineer",
+      "company_name": "Example Corp",
+      "first_published": "2026-10-23T18:47:07-04:00",
+      "language": "en",
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Example Corp builds tools for&amp;nbsp;small teams.&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;What you will do&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Build APIs in &lt;strong&gt;Python&lt;/strong&gt;&lt;/li&gt;&lt;li&gt;Run Postgres &amp;amp; Redis&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Apply&lt;br&gt;today.&lt;/p&gt;",
+      "departments": [{"id": 1, "name": "Engineering"}],
+      "offices": [{"id": 2, "name": "Remote"}],
+      "pay_input_ranges": [
+        {"min_cents": 11520000, "max_cents": 16200000, "currency_type": "USD", "title": "United States Salary Range", "blurb": "&lt;p&gt;Base salary.&lt;/p&gt;"},
+        {"min_cents": 10000000, "max_cents": 14000000, "currency_type": "CAD", "title": "Canada Salary Range", "blurb": ""}
+      ]
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/examplecorp/jobs/1002",
+      "internal_job_id": 502,
+      "location": {"name": "Berlin, Germany"},
+      "id": 1002,
+      "title": "Data Engineer",
+      "company_name": "Example Corp",
+      "first_published": "2026-11-02T09:00:00+01:00",
+      "content": "&lt;p&gt;Move data with Airflow.&lt;/p&gt;",
+      "pay_input_ranges": []
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/examplecorp/jobs/1003",
+      "internal_job_id": 503,
+      "location": {"name": ""},
+      "id": 1003,
+      "title": "Site Reliability Engineer",
+      "company_name": "Example Corp",
+      "content": ""
+    }
+  ],
+  "meta": {"total": 3}
+}
