@@ -1,13 +1,12 @@
 """Collector for the Greenhouse Job Board API (see ADR 0001)."""
 
 import html
-import re
 from decimal import Decimal
-from html.parser import HTMLParser
 from typing import Any
 
 from stack_trends.fetcher import Fetcher
 from stack_trends.jobs import JobPosting
+from stack_trends.text import html_to_text
 
 API_URL = "https://boards-api.greenhouse.io/v1/boards/{board}/jobs"
 # content: full description. pay_transparency: salary ranges, when the company publishes them.
@@ -50,7 +49,9 @@ def _to_posting(board: str, job: dict[str, Any]) -> JobPosting:
         external_id=str(job["id"]),
         title=job["title"],
         url=job["absolute_url"],
-        description=html_to_text(job.get("content") or ""),
+        # Greenhouse escapes the HTML itself (`&lt;p&gt;`), so it is unescaped
+        # once here, before parsing.
+        description=html_to_text(html.unescape(job.get("content") or "")),
         location=location,
         # No remote field in this API. Missing "remote" in the location is not
         # proof of an office job, so that case stays unknown.
@@ -60,46 +61,3 @@ def _to_posting(board: str, job: dict[str, Any]) -> JobPosting:
         salary_max=Decimal(pay["max_cents"]) / 100 if pay else None,
         salary_currency=pay["currency_type"] if pay else None,
     )
-
-
-_BLOCK_TAGS = {"p", "div", "br", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6", "tr"}
-_BLANK_LINES = re.compile(r"\n{3,}")
-_WHITESPACE = re.compile(r"\s+")
-
-
-class _TextExtractor(HTMLParser):
-    def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
-        self.parts: list[str] = []
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag in _BLOCK_TAGS:
-            self.parts.append("\n")
-        if tag == "li":
-            self.parts.append("- ")
-
-    def handle_endtag(self, tag: str) -> None:
-        # Items already start on a new line, so closing them adds nothing and
-        # a list stays one item per line, without blank lines between them.
-        if tag in _BLOCK_TAGS and tag != "li":
-            self.parts.append("\n")
-
-    def handle_data(self, data: str) -> None:
-        # In HTML a newline in the source is just a space. Line breaks come only
-        # from block tags, so collapse whitespace here and keep single spaces
-        # at the edges ("in <strong>Python</strong>" must not become "inPython").
-        self.parts.append(_WHITESPACE.sub(" ", data))
-
-
-def html_to_text(escaped_html: str) -> str:
-    """Plain text from Greenhouse `content`, keeping paragraphs and list items.
-
-    Greenhouse escapes the HTML itself (`&lt;p&gt;`), so it is unescaped once
-    before parsing. Plain text costs fewer LLM tokens, and the content hash
-    stays the same when only the markup changes.
-    """
-    parser = _TextExtractor()
-    parser.feed(html.unescape(escaped_html))
-    parser.close()
-    lines = (" ".join(line.split()) for line in "".join(parser.parts).splitlines())
-    return _BLANK_LINES.sub("\n\n", "\n".join(lines)).strip()
