@@ -8,7 +8,7 @@ import httpx
 import pytest
 
 from stack_trends.fetcher import Fetcher
-from stack_trends.greenhouse import fetch_greenhouse, html_to_text, parse_greenhouse
+from stack_trends.greenhouse import fetch_greenhouse, parse_greenhouse
 
 # Synthetic: real Greenhouse structure, invented company and text. Real responses
 # are not committed because the repository must not republish posting text.
@@ -87,19 +87,6 @@ def test_one_invalid_job_fails_the_whole_board() -> None:
 
     with pytest.raises(ValueError, match="1002"):
         parse_greenhouse("examplecorp", payload)
-
-
-@pytest.mark.parametrize(
-    ("escaped", "text"),
-    [
-        ("", ""),
-        ("&lt;p&gt;One&lt;/p&gt;&lt;p&gt;Two&lt;/p&gt;", "One\n\nTwo"),
-        ("&lt;p&gt;Fish &amp;amp; chips&lt;/p&gt;", "Fish & chips"),
-        ("&lt;p&gt;  lots   of\n spaces &lt;/p&gt;", "lots of spaces"),
-    ],
-)
-def test_html_to_text(escaped: str, text: str) -> None:
-    assert html_to_text(escaped) == text
 
 
 def test_fetch_requests_the_board_with_content_and_pay() -> None:

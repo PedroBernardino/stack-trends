@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Versions follow [SemVer
 
 ### Added
 
+- Lever collector, paginated, with remote, hybrid or onsite taken from the posting's workplace type.
 - Greenhouse collector, with salary ranges when the company publishes them, and an HTTP client with a per-host rate limit and retries.
 - `sync_company`: upserts a company's jobs, closes the ones missing from a fetch and reopens the ones that come back.
 - Normalized job model (`JobPosting`) with a whitespace-insensitive content hash.
